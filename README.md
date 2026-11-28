@@ -93,6 +93,14 @@ file_organize.py inspect  --src DIR [--limit N]
 - `log.json` — 移动、重复跳过、失败、创建目录、字节总计
 - `归档执行清单.md` — 每日文件数量表、隔离清单、因素分歧表、失败清单
 
+## 测试
+
+```bash
+python tests/smoke_test.py      # 构造 EXIF / mvhd / 文件名时间 / 无日期 / 重复文件样本，断言落位与清理
+```
+
+测试会自己建临时目录、跑完删掉，不碰真实文件。想在 GitHub 上跑 CI，把 `ci/github-actions-test.yml` 复制到 `.github/workflows/test.yml`（推送 workflow 需要带 `workflow` 权限的 token）。
+
 ## 装成 Agent 技能
 
 把整个目录放到 `~/.dsh/skills/file-manage`（或你所用 harness 的技能目录），Skill 名就是 `file-manage`。之后对 Agent 说「把这个文件夹按日期整理一下」就会命中。

@@ -1,0 +1,29 @@
+# 把这个文件复制到 .github/workflows/test.yml 即可启用 CI。
+# 仓库里不直接提交到 .github/：推送 workflow 文件需要 token 带 workflow 权限，
+# 当前用的 classic token 只有 repo 权限，GitHub 会直接返回 404。
+
+name: smoke
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Compile check
+        run: python -m py_compile scripts/file_organize.py tests/smoke_test.py
+      - name: Smoke test
+        run: python tests/smoke_test.py
