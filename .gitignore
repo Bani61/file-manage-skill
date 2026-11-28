@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 归档产物（本技能的输入输出，不入库）
+plan*.json
+log*.json
+*.log
+归档执行清单.md
+隔离文件/
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
